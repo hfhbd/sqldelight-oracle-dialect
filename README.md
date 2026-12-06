@@ -11,8 +11,8 @@ This package is uploaded to MavenCentral and supports the JVM.
 
 ````kotlin
 plugins {
-    kotlin("jvm") version "1.9.20"
-    id("app.cash.sqldelight") version "2.0.0"
+    kotlin("jvm")
+    id("app.cash.sqldelight")
 }
 
 repositories {
@@ -20,17 +20,13 @@ repositories {
 }
 
 dependencies {
-    implementation("app.cash.sqldelight:jdbc-driver:2.0.0")
-
-    testImplementation(kotlin("test-junit"))
-    testImplementation("org.testcontainers:oracle:1.17.3")
-    testImplementation("com.oracle.database.jdbc:ojdbc8:23.3.0.23.09")
-    testRuntimeOnly("ch.qos.logback:logback-classic:1.2.11")
+    implementation("app.cash.sqldelight:jdbc-driver")
+    implementation("com.oracle.database.jdbc:ojdbc8")
 }
 
 sqldelight {
     databases.register("OracleDatabase") {
-        dialect("app.softwork:sqldelight-oracle-dialect:LATEST")
+        dialect("io.github.hfhbd.sqldelight-oracle:dialect:LATEST")
     }
 }
 ````
@@ -38,12 +34,3 @@ sqldelight {
 ## License
 
 Apache 2
-
-## Contributing
-
-This project uses TestContainers with a real database starting every test.
-For debugging, start the container once to speedup.
-
-```sh
-docker run -d -p 1521:1521 -e ORACLE_PASSWORD=myStrongPassword gvenzl/oracle-free
-```
