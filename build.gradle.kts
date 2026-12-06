@@ -4,6 +4,6 @@ plugins {
 
 mavenCentral {
     dependencies {
-        publishToMavenCentral(projects.sqldelightOracleDialect)
+        publishToMavenCentral(projects.dialect)
     }
 }
