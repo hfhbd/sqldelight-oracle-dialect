@@ -7,16 +7,25 @@ kotlin.jvmToolchain(8)
 
 dependencies {
     implementation(libs.sqldelight.jdbcDriver)
+}
 
-    testImplementation(kotlin("test"))
-    testImplementation(libs.testcontainers)
-    testImplementation(libs.oracle.driver)
-    testRuntimeOnly(libs.logback)
+testing {
+    suites {
+        named("test", JvmTestSuite::class) {
+            useKotlinTest()
+
+            dependencies {
+                implementation(libs.testcontainers)
+                implementation(libs.oracle.driver)
+                runtimeOnly(libs.logback)
+            }
+        }
+    }
 }
 
 sqldelight {
     databases.register("TestingDB") {
         dialect(projects.sqldelightOracleDialect)
-        packageName.set("app.softwork.sqldelight.oracledialect")
+        packageName = "io.github.hfhbd.sqldelight.oracledialect"
     }
 }

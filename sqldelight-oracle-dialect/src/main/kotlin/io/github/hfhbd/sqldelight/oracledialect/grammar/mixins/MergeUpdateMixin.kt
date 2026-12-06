@@ -1,4 +1,4 @@
-package app.softwork.sqldelight.oracledialect.grammar.mixins
+package io.github.hfhbd.sqldelight.oracledialect.grammar.mixins
 
 import com.alecstrong.sql.psi.core.psi.QueryElement
 import com.alecstrong.sql.psi.core.psi.SqlCompositeElementImpl

@@ -1,4 +1,4 @@
-package app.softwork.sqldelight.oracledialect
+package io.github.hfhbd.sqldelight.oracledialect
 
 import java.math.BigDecimal
 import java.time.*

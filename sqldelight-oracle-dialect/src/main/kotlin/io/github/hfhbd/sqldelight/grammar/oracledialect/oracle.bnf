@@ -131,7 +131,7 @@ literal_value ::= ( {numeric_literal}
                   | CURRENT_DATE
                   | CURRENT_TIMESTAMP
                   | 'SYSDATE' | 'SYSTIMESTAMP' | 'LOCALTIMESTAMP' ) {
-  mixin = "app.softwork.sqldelight.oracledialect.grammar.mixins.LiteralValueMixin"
+  mixin = "io.github.hfhbd.sqldelight.oracledialect.grammar.mixins.LiteralValueMixin"
   implements = "com.alecstrong.sql.psi.core.psi.SqlLiteralValue"
   override = true
 }
@@ -166,13 +166,13 @@ merge ::= 'MERGE' INTO [ {database_name} DOT ] {table_name} {table_alias}
 }
 
 merge_on ::= {join_constraint} {
-mixin = "app.softwork.sqldelight.oracledialect.grammar.mixins.MergeUpdateMixin"
+mixin = "io.github.hfhbd.sqldelight.oracledialect.grammar.mixins.MergeUpdateMixin"
 }
 
 merge_update_clause ::= WHEN 'MATCHED' THEN UPDATE SET merge_update_column_clause
                         [ WHERE <<expr '-1'>> ]
                         [ DELETE WHERE <<expr '-1'>> ] {
-                        mixin = "app.softwork.sqldelight.oracledialect.grammar.mixins.MergeUpdateMixin"
+                        mixin = "io.github.hfhbd.sqldelight.oracledialect.grammar.mixins.MergeUpdateMixin"
   pin = 2;
 }
 merge_update_column_clause ::= merge_update_column_clause_single (COMMA merge_update_column_clause_single)*
@@ -182,7 +182,7 @@ merge_insert_clause ::= WHEN NOT 'MATCHED' THEN
                         INSERT [ [ LP {column_expr} ( COMMA {column_expr} ) * RP ] ]
                         {insert_stmt_values}
                         [ WHERE <<expr '-1'>> ] {
-                        mixin = "app.softwork.sqldelight.oracledialect.grammar.mixins.MergeInsertMixin"
+                        mixin = "io.github.hfhbd.sqldelight.oracledialect.grammar.mixins.MergeInsertMixin"
                         extends = "com.alecstrong.sql.psi.core.psi.impl.SqlInsertStmtImpl"
                           implements = "com.alecstrong.sql.psi.core.psi.SqlInsertStmt"
 

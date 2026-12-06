@@ -1,4 +1,4 @@
-package app.softwork.sqldelight.oracledialect
+package io.github.hfhbd.sqldelight.oracledialect
 
 import com.alecstrong.sql.psi.test.fixtures.loadFolderFromResources
 import java.io.File

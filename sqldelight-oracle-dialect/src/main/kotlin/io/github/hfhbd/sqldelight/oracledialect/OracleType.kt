@@ -1,4 +1,4 @@
-package app.softwork.sqldelight.oracledialect
+package io.github.hfhbd.sqldelight.oracledialect
 
 import app.cash.sqldelight.dialect.api.*
 import com.squareup.kotlinpoet.*

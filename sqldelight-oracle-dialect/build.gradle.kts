@@ -1,39 +1,36 @@
 plugins {
     kotlin("jvm")
-    id("com.alecstrong.grammar.kit.composer")
+    id("app.cash.grammarkit-composer")
     id("app.cash.licensee")
     id("publish")
-    id("exclude")
     id("repos")
     id("java-test-fixtures")
+    id("io.github.hfhbd.mavencentral")
 }
 
-grammarKit {
-    intellijRelease.set(libs.versions.idea)
+kotlin {
+    jvmToolchain(17)
+    explicitApi()
 }
 
 dependencies {
     api(libs.sqldelight.dialect)
     compileOnly(libs.sqldelight.compilerEnv)
-
-    testImplementation(kotlin("test"))
-    testImplementation(libs.sqldelight.compilerEnv)
-    testImplementation(testFixtures(libs.sql.psi))
-    testImplementation(libs.sql.psi.env)
 }
 
-kotlin {
-    jvmToolchain(17)
+testing {
+    suites.named("test", JvmTestSuite::class) {
+        useKotlinTest()
 
-    explicitApi()
-
-    target.compilations.configureEach {
-        kotlinOptions.allWarningsAsErrors = true
+        dependencies {
+            implementation(libs.sqldelight.compilerEnv)
+            implementation(testFixtures(libs.sql.psi))
+        }
     }
+}
 
-    sourceSets.configureEach {
-        languageSettings.progressiveMode = true
-    }
+grammarKit {
+    intellijRelease = libs.versions.idea
 }
 
 licensee {

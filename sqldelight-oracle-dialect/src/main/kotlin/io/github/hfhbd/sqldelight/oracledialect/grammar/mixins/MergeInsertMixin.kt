@@ -1,6 +1,6 @@
-package app.softwork.sqldelight.oracledialect.grammar.mixins
+package io.github.hfhbd.sqldelight.oracledialect.grammar.mixins
 
-import app.softwork.sqldelight.oracledialect.grammar.psi.OracleMerge
+import io.github.hfhbd.sqldelight.oracledialect.grammar.psi.OracleMerge
 import com.alecstrong.sql.psi.core.psi.QueryElement
 import com.alecstrong.sql.psi.core.psi.SqlTableAlias
 import com.alecstrong.sql.psi.core.psi.SqlTableName

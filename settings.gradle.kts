@@ -8,20 +8,6 @@ pluginManagement {
 
 plugins {
     id("MyRepos")
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-    id("com.gradle.develocity") version "3.17.2"
-}
-
-develocity {
-    buildScan {
-        termsOfUseUrl.set("https://gradle.com/help/legal-terms-of-use")
-        termsOfUseAgree.set("yes")
-        val isCI = providers.environmentVariable("CI").isPresent
-        publishing {
-            onlyIf { isCI }
-        }
-        tag("CI")
-    }
 }
 
 rootProject.name = "sqldelight-oracle"

@@ -1,4 +1,4 @@
-package app.softwork.sqldelight.oracledialect
+package io.github.hfhbd.sqldelight.oracledialect
 
 import com.alecstrong.sql.psi.test.fixtures.FixturesTest
 import org.junit.runner.RunWith

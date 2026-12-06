@@ -5,7 +5,9 @@ plugins {
 dependencies {
     implementation(libs.plugins.kotlin.jvm.toDep())
     implementation(libs.plugins.grammarKit.toDep())
-    implementation(libs.plugins.publish.toDep())
+    implementation(libs.plugins.mavencentral.toDep())
+    implementation(libs.plugins.foojay.toDep())
+    implementation(libs.plugins.sigstore.toDep())
     implementation(libs.plugins.sqldelight.toDep())
     implementation(libs.plugins.licensee.toDep())
 }

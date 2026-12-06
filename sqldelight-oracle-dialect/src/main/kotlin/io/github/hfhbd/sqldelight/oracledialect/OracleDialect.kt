@@ -1,7 +1,7 @@
-package app.softwork.sqldelight.oracledialect
+package io.github.hfhbd.sqldelight.oracledialect
 
 import app.cash.sqldelight.dialect.api.*
-import app.softwork.sqldelight.oracledialect.grammar.*
+import io.github.hfhbd.sqldelight.oracledialect.grammar.*
 import com.alecstrong.sql.psi.core.*
 import com.intellij.icons.*
 import com.squareup.kotlinpoet.*
