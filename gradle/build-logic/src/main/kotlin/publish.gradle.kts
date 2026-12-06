@@ -2,6 +2,8 @@ plugins {
     id("java")
     id("maven-publish")
     id("signing")
+    id("io.github.hfhbd.mavencentral")
+    id("dev.sigstore.sign")
 }
 
 java {
@@ -41,17 +43,10 @@ publishing {
 }
 
 signing {
-    val signingKey: String? by project
-    val signingPassword: String? by project
-    signingKey?.let {
-        useInMemoryPgpKeys(it, signingPassword)
-        sign(publishing.publications)
-    }
-}
-
-tasks.withType<AbstractArchiveTask>().configureEach {
-    isPreserveFileTimestamps = false
-    isReproducibleFileOrder = true
-    filePermissions {}
-    dirPermissions {}
+    useInMemoryPgpKeys(
+        providers.gradleProperty("signingKey").orNull,
+        providers.gradleProperty("signingPassword").orNull,
+    )
+    isRequired = providers.gradleProperty("signingKey").isPresent
+    sign(publishing.publications)
 }

@@ -5,7 +5,6 @@ plugins {
     id("publish")
     id("repos")
     id("java-test-fixtures")
-    id("io.github.hfhbd.mavencentral")
 }
 
 kotlin {
