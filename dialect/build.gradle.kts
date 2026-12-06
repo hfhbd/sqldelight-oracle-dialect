@@ -19,8 +19,6 @@ dependencies {
 
 testing {
     suites.named("test", JvmTestSuite::class) {
-        useKotlinTest()
-
         dependencies {
             implementation(libs.sqldelight.compilerEnv)
             implementation(testFixtures(libs.sql.psi))
@@ -34,4 +32,9 @@ grammarKit {
 
 licensee {
     allow("Apache-2.0")
+}
+
+// https://github.com/sqldelight/Grammar-Kit-Composer/pull/283
+tasks.named("generateio_github_hfhbd_sqldelight_oracledialect_grammar_oracleParser",org.jetbrains.grammarkit.tasks.GenerateParserTask::class) {
+    systemProperty("idea.config.path", "some/non/existent/path")
 }
