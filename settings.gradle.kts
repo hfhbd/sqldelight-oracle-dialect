@@ -10,10 +10,10 @@ plugins {
     id("MyRepos")
 }
 
-rootProject.name = "sqldelight-oracle"
+rootProject.name = "sqldelight-oracle-dialect"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 enableFeaturePreview("STABLE_CONFIGURATION_CACHE")
 
-include(":sqldelight-oracle-dialect")
+include(":dialect")
 include(":testing")

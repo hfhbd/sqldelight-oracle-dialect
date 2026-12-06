@@ -25,7 +25,7 @@ testing {
 
 sqldelight {
     databases.register("TestingDB") {
-        dialect(projects.sqldelightOracleDialect)
+        dialect(projects.dialect)
         packageName = "io.github.hfhbd.sqldelight.oracledialect"
     }
 }
