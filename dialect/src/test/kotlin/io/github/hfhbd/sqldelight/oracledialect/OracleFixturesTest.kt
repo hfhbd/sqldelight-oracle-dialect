@@ -16,6 +16,9 @@ class OracleFixturesTest(name: String, fixtureRoot: File) : FixturesTest(name, f
     "GENERATED ALWAYS AS (2)" to "GENERATED ALWAYS AS IDENTITY",
     "CURRENT_TIME," to "SYSDATE,",
     "CURRENT_TIME;" to "SYSDATE;",
+    "LIMIT 1;" to "FETCH FIRST 1 ROWS ONLY;",
+    "LIMIT 4;" to "FETCH FIRST 4 ROWS ONLY;",
+    "LIMIT ?;" to "FETCH FIRST ? ROWS ONLY;",
   )
 
   override fun setupDialect() {
