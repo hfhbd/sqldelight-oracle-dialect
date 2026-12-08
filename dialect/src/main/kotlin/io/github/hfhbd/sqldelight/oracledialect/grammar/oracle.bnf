@@ -37,6 +37,7 @@
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.NULL"
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.ON"
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.ORDER"
+    "static com.alecstrong.sql.psi.core.psi.SqlTypes.OFFSET"
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.ROW"
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.RP"
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.SELECT"
@@ -54,7 +55,7 @@
     "static com.alecstrong.sql.psi.core.psi.SqlTypes.WITHOUT"
   ]
 }
-overrides ::= type_name | bind_parameter | generated_clause | default_constraint | literal_value | extension_stmt
+overrides ::= type_name | bind_parameter | generated_clause | default_constraint | limit_stmt | literal_value  | table_alias | extension_stmt
 
 // https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/Data-Types.html#GUID-A3C0D836-BADB-44E5-A5D4-265BA5968483
 type_name ::= (
@@ -104,6 +105,19 @@ start_field ::= non_second_primary_datetime_field [ LP digit RP ]
 end_field ::= non_second_primary_datetime_field | 'SECOND' [ LP digit RP ]
 single_datetime_field ::= non_second_primary_datetime_field [ LP digit RP ] | 'SECOND' [ LP digit [ COMMA digit ] RP ]
 non_second_primary_datetime_field ::= 'YEAR' | 'MONTH' | 'DAY' | 'HOUR' | 'MINUTE'
+
+offset_stmt ::= 'OFFSET' ( {numeric_literal} | bind_parameter ) (ROW | 'ROWS' )
+fetch_first ::= 'FETCH' ('FIRST' | 'NEXT' ) ({numeric_literal} | bind_parameter) ( ROW | 'ROWS') 'ONLY'
+
+limit_stmt ::= fetch_first | (offset_stmt [fetch_first])  {
+  override = true
+}
+
+table_alias ::= !'FETCH' (id | string) {
+  override = true
+  extends = "com.alecstrong.sql.psi.core.psi.impl.SqlTableAliasImpl"
+  implements = "com.alecstrong.sql.psi.core.psi.SqlTableAlias"
+}
 
 bind_parameter ::= DEFAULT | ( '?' | ':' {identifier} ) {
   mixin = "app.cash.sqldelight.dialect.grammar.mixins.BindParameterMixin"
